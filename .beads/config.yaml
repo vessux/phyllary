@@ -65,11 +65,19 @@
 # - linear.api_key  → use LINEAR_API_KEY env var instead
 # - github.token    → use GITHUB_TOKEN env var instead
 
-dolt.shared-server: true
 sync:
     remote: "git+https://github.com/vessux/phyllary.git"
 export:
     git-add: false
 dolt:
     auto-push: false
-    database: phyllary
+
+# The tracked, host-independent name of this repo's Dolt database. metadata.json
+# carries it too, but that file is host-local and gitignored, so this is the copy
+# a fresh clone has. Flat key, not nested under `dolt:`: tooling that reads the
+# name looks for a top-level `dolt.database:` line.
+#
+# Host-specific connection settings (dolt.shared-server, host, port) are
+# deliberately not set here: a tracked value follows the repo to every host, and
+# a host with no local server then fails dialing 127.0.0.1:3308.
+dolt.database: "phyllary"
