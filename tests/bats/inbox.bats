@@ -461,6 +461,7 @@ JSON
 }
 
 @test "inbox show (bd): no returned attempt is an exact passthrough" {
+	bd_sandbox
 	repo=$(make_bd_repo show_no_returned)
 	cd "$repo"
 	id=$(bd create "plain show unit" --silent)
