@@ -264,6 +264,7 @@ mk_ac_unit() { # $1 = title
 }
 
 @test "backlog show (bd): no returned attempt is an exact passthrough" {
+	bd_sandbox
 	repo=$(make_bd_repo show_no_returned_backlog)
 	cd "$repo"
 	id=$(bd create "plain backlog show unit" --silent)
